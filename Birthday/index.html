@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mahebi ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #ff85a2, #ffb6c1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', cursive;
+    overflow: hidden;
+}
+
+/* Soft glowing name background */
+body::before {
+    content: "Mahebi 💕 Mahebi 💕 Mahebi 💕";
+    position: fixed;
+    top: 40%;
+    left: -50%;
+    width: 200%;
+    font-size: 50px;
+    color: rgba(255,255,255,0.08);
+    white-space: nowrap;
+    animation: slide 20s linear infinite;
+}
+
+@keyframes slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(50%); }
+}
+
+/* Phone Frame */
+.phone {
+    width: 350px;
+    height: 650px;
+    background: white;
+    border-radius: 40px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.4);
+    padding: 20px;
+    position: relative;
+    overflow-y: auto;
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    color: hotpink;
+    font-size: 22px;
+}
+
+img {
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 10px;
+    box-shadow: 0 0 15px pink;
+}
+
+.letter {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #444;
+    min-height: 150px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: hotpink;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: deeppink;
+    transform: scale(1.1);
+}
+
+/* Proposal Screen */
+.proposal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    color: white;
+    z-index: 10;
+}
+
+.proposal h2 {
+    font-size: 28px;
+    animation: fadeIn 3s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Falling Roses */
+.rose {
+    position: fixed;
+    top: -10px;
+    font-size: 25px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+    <h1>Happy Birthday Mahebi 🎂💖</h1>
+  <img src="ourphoto.jpeg" alt="Our Picture">
+    <div class="letter" id="typedText"></div>
+
+    <button onclick="openProposal()">Open My Forever Promise 💍</button>
+</div>
+
+<div class="proposal" id="proposalScreen">
+    <h2 id="cinematicText"></h2>
+</div>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Auto Typing Love Letter
+const text = `My Beautiful Mahebi 💗,
+
+You are the most precious gift life has given me.
+Your smile heals me.
+Your voice comforts me.
+Your love completes me.
+
+On your birthday, I promise to protect your heart,
+to stand beside you in every storm,
+and to love you more every single day.
+
+You are not just my girlfriend...
+You are my forever. ❤️`;
+
+let index = 0;
+function typeLetter() {
+    if (index < text.length) {
+        document.getElementById("typedText").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeLetter, 40);
+    }
+}
+typeLetter();
+
+// Open Cinematic Ending
+function openProposal(){
+    document.getElementById("proposalScreen").style.display = "flex";
+    startCinematic();
+}
+
+// Cinematic Text
+const cinematicMessage = "One day, Mahebi... 💍\n\nI will stand in front of you,\nhold your hands,\nlook into your eyes,\nand promise to love you\nfor the rest of my life.\n\nI will marry you. ❤️";
+let cIndex = 0;
+
+function startCinematic(){
+    let area = document.getElementById("cinematicText");
+    let interval = setInterval(()=>{
+        if(cIndex < cinematicMessage.length){
+            area.innerHTML += cinematicMessage.charAt(cIndex);
+            cIndex++;
+        } else {
+            clearInterval(interval);
+        }
+    }, 60);
+}
+
+// Falling Roses
+setInterval(() => {
+    const rose = document.createElement("div");
+    rose.classList.add("rose");
+    rose.innerHTML = "🌹";
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.body.appendChild(rose);
+    setTimeout(() => rose.remove(), 7000);
+}, 300);
+</script>
+
+</body>
+</html>
